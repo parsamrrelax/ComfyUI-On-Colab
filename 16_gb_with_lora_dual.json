@@ -35,9 +35,9 @@
         "minimax_h3_image_pruned_int8_convrot.safetensors",
         "default",
         "cuda:0",
-        11.0,
+        13.5,
         "cuda:1",
-        "cuda:0,10gb;cuda:1,11gb;cpu,*",
+        "cuda:0,7.5gb;cuda:1,12.5gb;cpu,*",
         true
       ],
       "title": "UNET Loader (DisTorch2 Dual T4)"
@@ -1660,7 +1660,7 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "## MiniMax H3 Image - Dual T4 (2x 15 GB VRAM) DisTorch2 version\n\nConfigured for **ComfyUI-MultiGPU (DisTorch2)** on **Dual T4 GPUs (30 GB combined VRAM, 30 GB system RAM)**.\n\n- **UNET (`UNETLoaderDisTorch2MultiGPU`)**: Shards the ~21 GB diffusion model across `cuda:0` (~10 GB) and `cuda:1` (~11 GB), keeping ~5 GB free on `cuda:0` for sampling activations. `eject_models` is enabled so UNet and CLIP take turns in the 30 GB VRAM pool.\n- **Text Encoder (`CLIPLoaderDisTorch2MultiGPU`)**: Shards the ~15.7 GB Qwen3-VL 32B text encoder across `cuda:1` (~10.5 GB) and `cuda:0` (~5.5 GB), then ejects before diffusion sampling.\n- **VAE (`VAELoaderMultiGPU`)**: Pins the ~1.2 GB VAE on `cuda:1`.\n- **Prompt Upsampler (Node 12)**: Bypassed (`mode: 4`) by default to match `DOWNLOAD_PROMPT_UPSAMPLER = False`. If you download it, select Node 12 and press **Ctrl+B**.\n\n**1. Prompt** - write it **long**, like a real photo: who (age, hair, skin, outfit), where, what is around them, the light and its direction, and the camera. *Enhance prompt* (Qwen3.5 upsampler) can expand short text-to-image prompts; leave it off with reference pictures.\n\n**2. Size** - pick the ASPECT RATIO. *16 MP* on = final, off = 4 MP draft for fast prompt testing.\n\n**3. Reference pictures** - ten slots, all bypassed. Select a slot, press **Ctrl+B** to switch it on, and load your picture. Reference slots are numbered `<Picture 1>`, `<Picture 2>`, ... in order.\n\n**4. Sampler** - SamplerCustomAdvanced with **SamplerLCM**, BasicScheduler **simple, 6 steps**, denoise 1.0, CFGGuider **cfg 1.0**.\n\n**5. LoRAs (MiniMax H3 Image & Video LoRAs)** - 3 LoRA slots are chained and bypassed by default (`mode: 4`). Select a LoRA and press **Ctrl+B** to activate.\n"
+        "## MiniMax H3 Image - Dual T4 (2x 15 GB VRAM) DisTorch2 version\n\nConfigured for **ComfyUI-MultiGPU (DisTorch2)** on **Dual T4 GPUs (30 GB combined VRAM, 30 GB system RAM)**.\n\n- **UNET (`UNETLoaderDisTorch2MultiGPU`)**: Shards the ~21 GB diffusion model across `cuda:0` (~7.5 GB) and `cuda:1` (~12.5 GB, with tiny spillover to `cpu`), leaving ~7 GB free on `cuda:0` for 16 MP sampling activations. `eject_models` is enabled so UNet and CLIP take turns in the 30 GB VRAM pool.\n- **Text Encoder (`CLIPLoaderDisTorch2MultiGPU`)**: Shards the ~15.7 GB Qwen3-VL 32B text encoder across `cuda:1` (~10.5 GB) and `cuda:0` (~5.5 GB), then ejects before diffusion sampling.\n- **VAE (`VAELoaderMultiGPU`)**: Pins the ~1.2 GB VAE on `cuda:1`.\n- **Prompt Upsampler (Node 12)**: Bypassed (`mode: 4`) by default to match `DOWNLOAD_PROMPT_UPSAMPLER = False`. If you download it, select Node 12 and press **Ctrl+B**.\n\n**1. Prompt** - write it **long**, like a real photo: who (age, hair, skin, outfit), where, what is around them, the light and its direction, and the camera. *Enhance prompt* (Qwen3.5 upsampler) can expand short text-to-image prompts; leave it off with reference pictures.\n\n**2. Size** - pick the ASPECT RATIO. *16 MP* on = final, off = 4 MP draft for fast prompt testing.\n\n**3. Reference pictures** - ten slots, all bypassed. Select a slot, press **Ctrl+B** to switch it on, and load your picture. Reference slots are numbered `<Picture 1>`, `<Picture 2>`, ... in order.\n\n**4. Sampler** - SamplerCustomAdvanced with **SamplerLCM**, BasicScheduler **simple, 6 steps**, denoise 1.0, CFGGuider **cfg 1.0**.\n\n**5. LoRAs (MiniMax H3 Image & Video LoRAs)** - 3 LoRA slots are chained and bypassed by default (`mode: 4`). Select a LoRA and press **Ctrl+B** to activate.\n"
       ],
       "title": "How to use (Dual T4 2x15 GB DisTorch2)"
     },
