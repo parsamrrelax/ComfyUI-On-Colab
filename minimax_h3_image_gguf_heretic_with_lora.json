@@ -6,10 +6,10 @@
   "nodes": [
     {
       "properties": {
-        "Node name for S&R": "UnetLoaderGGUF"
+        "Node name for S&R": "UNETLoader"
       },
       "id": 1,
-      "type": "UnetLoaderGGUF",
+      "type": "UNETLoader",
       "pos": [
         0,
         0
@@ -32,9 +32,10 @@
         }
       ],
       "widgets_values": [
-        "minimax_h3_image_pruned-UD-Q3_K_XL.gguf"
+        "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "default"
       ],
-      "title": "Unet Loader (GGUF - UD-Q3_K_XL)"
+      "title": "UNET Loader (INT8 ConvRot - Fast)"
     },
     {
       "properties": {
@@ -1650,9 +1651,9 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "## MiniMax H3 Image - GGUF + Ultra-Heretic H3 (I2I Ready)\n\nUses **`minimax_h3_image_pruned-UD-Q3_K_XL.gguf`** (~11.36 GB) paired with **`Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ2_XS.gguf`** (~7.42 GB) + **`Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-mmproj-Q8_0.gguf`** (~772 MB) via **`ComfyUI-GGUF-Next`**.\n\n**1. I2I / Reference pictures (Picture 1..10)** - ten slots on the right, bypassed by default (`mode: 4`).\n- Select **Picture 1**, press **Ctrl+B** to enable it, and upload/select your input image.\n- Reference images in your prompt as `<Picture 1>`, `<Picture 2>`, etc. (Picture 1 is the primary edit target).\n- Keep `Enhance prompt` **OFF** when using reference pictures.\n- Keep the `mmproj` file in `models/text_encoders/` with the `L0-49` prefix (`Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-mmproj-Q8_0.gguf`) so `CLIPLoaderGGUF` auto-pairs the vision tower for I2I.\n\n**2. Prompt** - write it **long** and descriptive (subject, outfit, environment, lighting, camera/lens) for natural skin and photo detail. Short prompts produce glossy faces.\n\n**3. Size** - pick the ASPECT RATIO. Defaults to **1 MP draft** for fast generation without OOM; toggle `4 MP High-Res` ON once your prompt/seed is locked (or raise `High megapixels` up to 16 on 24GB+ GPUs).\n\n**4. Sampler** - `SamplerCustomAdvanced` with **SamplerLCM**, `BasicScheduler` **simple, 6 steps**, denoise `1.0`, `CFGGuider` **cfg 1.0** (model is distilled for 6 steps).\n\n**5. Tiled Decode** - uses **VAEDecodeTiled** (`tile_size: 768`, `overlap: 64`) to prevent VRAM spikes. Lower `tile_size` to `512` if you hit OOM.\n\n**6. LoRAs (MiniMax H3 Image & Video LoRAs)** - 3 `LoraLoaderModelOnly` slots are chained after the GGUF UNet and bypassed by default (`mode: 4`). Select a LoRA, press **Ctrl+B** to enable, and adjust `strength_model` (0.6 - 1.0).\n"
+        "## MiniMax H3 Image - Hybrid INT8 + Ultra-Heretic GGUF (I2I Ready)\n\nUses the fast native **`minimax_h3_image_pruned_int8_convrot.safetensors`** (~21 GB, `UNETLoader` with T4 INT8 Tensor Cores + Dynamic VRAM) paired with the compact **`Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-IQ2_XS.gguf`** (~7.42 GB) + **`Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-mmproj-Q8_0.gguf`** (~772 MB) via **`CLIPLoaderGGUF`** (`ComfyUI-GGUF-Next`).\n\n**1. I2I / Reference pictures (Picture 1..10)** - ten slots on the right, bypassed by default (`mode: 4`).\n- Select **Picture 1**, press **Ctrl+B** to enable it, and upload/select your input image.\n- Reference images in your prompt as `<Picture 1>`, `<Picture 2>`, etc. (Picture 1 is the primary edit target).\n- Keep `Enhance prompt` **OFF** when using reference pictures.\n- Keep the `mmproj` file in `models/text_encoders/` with the `L0-49` prefix (`Qwen3-VL-32B-Ultra-Heretic-H3-L0-49-mmproj-Q8_0.gguf`) so `CLIPLoaderGGUF` auto-pairs the vision tower for I2I.\n\n**2. Prompt** - write it **long** and descriptive (subject, outfit, environment, lighting, camera/lens) for natural skin and photo detail. Short prompts produce glossy faces.\n\n**3. Size** - pick the ASPECT RATIO. Defaults to **1 MP draft** for fast generation; toggle `4 MP High-Res` ON once your prompt/seed is locked (or raise `High megapixels` up to 16 on 16GB+ VRAM).\n\n**4. Sampler** - `SamplerCustomAdvanced` with **SamplerLCM**, `BasicScheduler` **simple, 6 steps**, denoise `1.0`, `CFGGuider` **cfg 1.0** (model is distilled for 6 steps).\n\n**5. Tiled Decode** - uses **VAEDecodeTiled** (`tile_size: 768`, `overlap: 64`) to prevent VRAM spikes. Lower `tile_size` to `512` if you hit OOM.\n\n**6. LoRAs (MiniMax H3 Image & Video LoRAs)** - 3 `LoraLoaderModelOnly` slots are chained after the UNet and bypassed by default (`mode: 4`). Select a LoRA, press **Ctrl+B** to enable, and adjust `strength_model` (0.6 - 1.0).\n"
       ],
-      "title": "How to use (GGUF + Ultra-Heretic H3 I2I)"
+      "title": "How to use (Hybrid INT8 + Ultra-Heretic I2I)"
     },
     {
       "id": 61,
